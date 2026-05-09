@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>母亲节快乐</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: linear-gradient(135deg, #fff0f5 0%, #ffe4e1 50%, #ffd1dc 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .petal {
+            position: fixed;
+            top: -50px;
+            width: 20px;
+            height: 20px;
+            background: rgba(255, 182, 193, 0.6);
+            border-radius: 50% 0 50% 50%;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes fall {
+            to { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        .container {
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+            max-width: 420px;
+            margin: 0 auto;
+        }
+        .heart-container {
+            text-align: center;
+            padding: 40px 0 20px;
+        }
+        .heart {
+            display: inline-block;
+            position: relative;
+            width: 80px;
+            height: 72px;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 64px;
+            background: #ff6b8a;
+            border-radius: 40px 40px 0 0;
+        }
+        .heart::before { left: 40px; transform: rotate(-45deg); transform-origin: 0 100%; }
+        .heart::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.15); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.15); }
+        }
+        .title {
+            text-align: center;
+            color: #d6336c;
+            font-size: 32px;
+            font-weight: bold;
+            margin: 20px 0 10px;
+            text-shadow: 2px 2px 4px rgba(214,51,108,0.2);
+            animation: fadeInUp 1s ease-out;
+        }
+        .subtitle {
+            text-align: center;
+            color: #e85d75;
+            font-size: 16px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .card {
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 28px 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 32px rgba(214,51,108,0.12);
+            animation: fadeInUp 1.4s ease-out;
+            border: 1px solid rgba(255,255,255,0.5);
+        }
+        .message {
+            color: #555;
+            font-size: 16px;
+            line-height: 2;
+            text-align: justify;
+        }
+        .message p { margin-bottom: 12px; text-indent: 2em; }
+        .highlight {
+            color: #d6336c;
+            font-weight: bold;
+        }
+        .poem {
+            text-align: center;
+            color: #c44569;
+            font-size: 15px;
+            line-height: 2.2;
+            font-style: italic;
+            padding: 15px 0;
+        }
+        .flowers {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px 0;
+            font-size: 36px;
+            animation: fadeInUp 1.6s ease-out;
+        }
+        .flower-item { animation: sway 2s ease-in-out infinite; }
+        .flower-item:nth-child(2) { animation-delay: 0.3s; }
+        .flower-item:nth-child(3) { animation-delay: 0.6s; }
+        .flower-item:nth-child(4) { animation-delay: 0.9s; }
+        .flower-item:nth-child(5) { animation-delay: 1.2s; }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        .btn-share {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff6b8a 0%, #d6336c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 16px rgba(214,51,108,0.3);
+            transition: all 0.3s;
+            animation: fadeInUp 1.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-share::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        .btn-share:hover::before { left: 100%; }
+        .btn-share:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(214,51,108,0.4); }
+        .btn-share:active { transform: scale(0.97); }
+        .footer {
+            text-align: center;
+            color: #c44569;
+            font-size: 13px;
+            padding: 20px 0 30px;
+            opacity: 0.7;
+            animation: fadeInUp 2s ease-out;
+        }
+
+        /* ===== 炫酷照片墙 ===== */
+        #gallery {
+            display: none;
+            position: relative;
+            z-index: 10;
+            padding: 30px 15px 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+            perspective: 1200px;
+        }
+        .gallery-title {
+            text-align: center;
+            color: #d6336c;
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 35px;
+            text-shadow: 2px 2px 8px rgba(214,51,108,0.3);
+            animation: glowText 2s ease-in-out infinite alternate;
+        }
+        @keyframes glowText {
+            from { text-shadow: 2px 2px 8px rgba(214,51,108,0.3); }
+            to { text-shadow: 2px 2px 20px rgba(214,51,108,0.6), 0 0 30px rgba(255,107,138,0.4); }
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            transform-style: preserve-3d;
+        }
+        .photo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(60px) rotateX(15deg) scale(0.8);
+            box-shadow: 0 8px 25px rgba(214,51,108,0.15);
+        }
+        .photo-card.show {
+            opacity: 1;
+            transform: translateY(0) rotateX(0) scale(1);
+        }
+        .photo-card:hover {
+            transform: translateY(-12px) scale(1.08) rotateY(5deg) rotateX(-3deg);
+            box-shadow: 0 20px 50px rgba(214,51,108,0.35), 0 0 30px rgba(255,182,193,0.3);
+            z-index: 20;
+        }
+        .photo-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .photo-card:hover img {
+            transform: scale(1.15);
+        }
+        .photo-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 40px 15px 15px;
+            background: linear-gradient(transparent, rgba(214,51,108,0.85));
+            color: #fff;
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+        .photo-card:hover .photo-overlay {
+            transform: translateY(0);
+        }
+        /* 光晕扫过 */
+        .photo-card::after {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent 40%,
+                rgba(255,255,255,0.3) 50%,
+                transparent 60%
+            );
+            transform: translateX(-100%) rotate(45deg);
+            transition: transform 0.6s;
+            pointer-events: none;
+        }
+        .photo-card:hover::after {
+            transform: translateX(100%) rotate(45deg);
+        }
+        /* 彩色边框发光 */
+        .photo-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 22px;
+            background: linear-gradient(45deg, #ff6b8a, #ff9a9e, #a18cd1, #fbc2eb, #ff6b8a);
+            background-size: 300% 300%;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s;
+            animation: borderGlow 3s ease infinite;
+        }
+        .photo-card:hover::before {
+            opacity: 1;
+        }
+        @keyframes borderGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        /* 浮动 */
+        @keyframes floatUpDown {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            33% { transform: translateY(-8px) rotate(1deg); }
+            66% { transform: translateY(4px) rotate(-1deg); }
+        }
+        .photo-card.float-anim {
+            animation: floatUpDown 4s ease-in-out infinite;
+        }
+        .photo-card:nth-child(2n).float-anim { animation-delay: 0.6s; animation-duration: 4.5s; }
+        .photo-card:nth-child(3n).float-anim { animation-delay: 1.2s; animation-duration: 3.5s; }
+        .photo-card:nth-child(4n).float-anim { animation-delay: 0.3s; animation-duration: 5s; }
+        .photo-card:nth-child(5n).float-anim { animation-delay: 1.5s; animation-duration: 4.2s; }
+
+        /* 大图预览 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-img-wrap {
+            position: relative;
+            padding: 10px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #ff6b8a, #a18cd1, #fbc2eb);
+            background-size: 300% 300%;
+            animation: borderGlow 3s ease infinite;
+        }
+        .lightbox img {
+            max-width: 80vw;
+            max-height: 65vh;
+            border-radius: 14px;
+            display: block;
+            animation: zoomInRotate 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes zoomInRotate {
+            from { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+            to { transform: scale(1) rotate(0); opacity: 1; }
+        }
+        .lightbox-text {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 20px;
+            text-align: center;
+            padding: 0 20px;
+            text-shadow: 0 2px 10px rgba(214,51,108,0.5);
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%;
+        }
+        .lightbox-close:hover {
+            transform: scale(1.2) rotate(90deg);
+            background: rgba(255,255,255,0.15);
+        }
+
+        .back-btn {
+            display: block;
+            width: 220px;
+            margin: 40px auto 0;
+            padding: 14px;
+            background: linear-gradient(135deg, #ff6b8a 0%, #d6336c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(214,51,108,0.3);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(214,51,108,0.4);
+        }
+
+        /* 爱心粒子 */
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 20px;
+            animation: particleFly 1s ease-out forwards;
+        }
+        @keyframes particleFly {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* 背景星星 */
+        .star {
+            position: fixed;
+            width: 4px; height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #ff9a9e, 0 0 12px #ff6b8a;
+            pointer-events: none;
+            z-index: 2;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+    </style>
+</head>
+<body>
+    <div id="petals"></div>
+    <div id="stars"></div>
+
+    <!-- 首页 -->
+    <div class="container" id="home">
+        <div class="heart-container">
+            <div class="heart"></div>
+        </div>
+        <div class="title">母亲节快乐</div>
+        <div class="subtitle">Happy Mother's Day</div>
+
+        <div class="card">
+            <div class="message" id="message">
+                <p>亲爱的妈妈，今天是属于您的节日。</p>
+                <p>您用一生的温柔与坚韧，为我撑起了一片天。那些日夜操劳的身影，那些无微不至的关怀，都深深镌刻在我的心底。</p>
+                <p>岁月或许染白了您的发丝，但在我心中，您永远是最美的模样。</p>
+                <p>愿时光慢行，愿您<span class="highlight">健康平安，笑口常开</span>。我爱您，不止今天。</p>
+            </div>
+            <div class="flowers">
+                <span class="flower-item">🌸</span>
+                <span class="flower-item">🌷</span>
+                <span class="flower-item">💐</span>
+                <span class="flower-item">🌹</span>
+                <span class="flower-item">🌺</span>
+            </div>
+            <div class="poem">
+                慈母手中线，游子身上衣。<br>
+                临行密密缝，意恐迟迟归。<br>
+                谁言寸草心，报得三春晖。
+            </div>
+        </div>
+
+        <button class="btn-share" onclick="showGallery()">❤️ 点击继续</button>
+        <div class="footer">愿天下所有母亲幸福安康</div>
+    </div>
+
+    <!-- 照片墙 -->
+    <div id="gallery">
+        <div class="gallery-title">✨ 我们的美好时光 ✨</div>
+        <div class="gallery-grid" id="galleryGrid"></div>
+        <button class="back-btn" onclick="showHome()">↩ 返回首页</button>
+    </div>
+
+    <!-- 大图预览 -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <div class="lightbox-close" onclick="closeLightbox(event)">&times;</div>
+        <div class="lightbox-img-wrap">
+            <img id="lightboxImg" src="" alt="">
+        </div>
+        <div class="lightbox-text" id="lightboxText"></div>
+    </div>
+
+    <script>
+        // 飘落花瓣
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            petal.style.animationDelay = Math.random() * 2 + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.3;
+            petal.style.transform = `scale(${Math.random() * 0.8 + 0.5})`;
+            const colors = ['rgba(255,182,193,0.6)', 'rgba(255,192,203,0.6)', 'rgba(255,160,180,0.5)', 'rgba(255,218,225,0.6)'];
+            petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+            document.getElementById('petals').appendChild(petal);
+            setTimeout(() => petal.remove(), 10000);
+        }
+        setInterval(createPetal, 600);
+        for(let i=0;i<8;i++) setTimeout(createPetal, i*300);
+
+        // 背景星星
+        function createStars() {
+            const container = document.getElementById('stars');
+            for(let i=0; i<30; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1.5) + 's';
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // 照片数据（使用你 day08 里的图片，路径可按需改）
+        const photos = [
+            { src: './images/photo1.jpg', text: '温馨时光 ❤️' },
+            { src: './images/photo2.jpg', text: '最美笑容 😊' },
+            { src: './images/photo3.jpg', text: '温暖记忆 🌸' },
+            { src: './images/photo4.jpg', text: '感恩有您 🌷' },
+            { src: './images/photo5.jpg', text: '永远的依靠 💐' },
+            { src: './images/photo6.jpg', text: '陪伴最长情 🌹' },
+            { src: './images/photo7.jpg', text: '岁月静好 🌺' },
+            { src: './images/photo8.jpg', text: '爱您每一天 ❤️' },
+        ];
+
+        // 渲染照片墙
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            photos.forEach((photo, i) => {
+                const card = document.createElement('div');
+                card.className = 'photo-card float-anim';
+                card.dataset.index = i;
+                card.onclick = (e) => { explodeHearts(e); openLightbox(i); };
+                card.innerHTML = `
+                    <img src="${photo.src}" alt="${photo.text}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+                    <div class="photo-placeholder" style="display:none;position:absolute;inset:0;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:bold;text-align:center;padding:10px;background:linear-gradient(135deg,#ff9a9e,#fecfef);">${photo.text}<br>图片路径错误</div>
+                    <div class="photo-overlay">${photo.text}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+        renderGallery();
+
+        function showGallery() {
+            document.getElementById('home').style.display = 'none';
+            const gallery = document.getElementById('gallery');
+            gallery.style.display = 'block';
+            const cards = gallery.querySelectorAll('.photo-card');
+            cards.forEach((card, i) => {
+                card.classList.remove('show');
+                setTimeout(() => card.classList.add('show'), i * 150);
+            });
+        }
+
+        function showHome() {
+            document.getElementById('gallery').style.display = 'none';
+            document.getElementById('home').style.display = 'block';
+        }
+
+        function openLightbox(index) {
+            const photo = photos[index];
+            const img = document.getElementById('lightboxImg');
+            const text = document.getElementById('lightboxText');
+            img.src = photo.src;
+            img.onerror = () => { img.style.display = 'none'; };
+            img.onload = () => { img.style.display = 'block'; };
+            text.textContent = photo.text;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLightbox(e) {
+            if (e && e.target !== e.currentTarget && !e.target.classList.contains('lightbox-close')) return;
+            document.getElementById('lightbox').classList.remove('active');
+            setTimeout(() => { document.getElementById('lightboxImg').src = ''; }, 300);
+        }
+
+        // 爱心粒子爆炸
+        function explodeHearts(e) {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const hearts = ['❤️','💖','💗','💕','💝','🌸','🌷','✨'];
+            for(let i=0; i<12; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                const angle = (Math.PI * 2 / 12) * i + Math.random() * 0.5;
+                const dist = 80 + Math.random() * 120;
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                p.style.left = cx + 'px';
+                p.style.top = cy + 'px';
+                p.style.fontSize = (14 + Math.random() * 16) + 'px';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 1000);
+            }
+        }
+
+        // 鼠标视差
+        document.addEventListener('mousemove', (e) => {
+            const cards = document.querySelectorAll('.photo-card.show');
+            const mx = (e.clientX / window.innerWidth - 0.5) * 2;
+            const my = (e.clientY / window.innerHeight - 0.5) * 2;
+            cards.forEach((card, i) => {
+                const factor = 0.5 + (i % 3) * 0.3;
+                card.style.transform = `translateY(-${Math.abs(my)*3}px) rotateY(${mx * factor * 3}deg) rotateX(${-my * factor * 3}deg)`;
+            });
+        });
+    </script>
+</body>
+</html>
